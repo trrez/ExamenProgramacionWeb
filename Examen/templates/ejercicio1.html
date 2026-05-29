@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="../static/style.css" />
+  </head>
+  <body>
+    <h1>Ejercicio 1</h1>
+    <h2>Calculadora de pinturas</h2>
+    <div class="card">
+      <form method="POST">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" name="nombre" placeholder="Ej: Maria" />
+        </div>
+        <div class="form-group">
+          <label for="edad">Edad</label>
+          <input type="number" name="edad" placeholder="Ej: 25" />
+        </div>
+        <div class="form-group">
+          <label for="cantidad">Cantidad de tarros</label>
+          <input type="number" name="cantidad" placeholder="Ej: 3" />
+        </div>
+        <input type="submit" value="Calcular" />
+      </form>
+      {% if nombre %}
+      <div class="resultado {{tipo}} ">
+        <p><strong>Cliente:</strong> {{ nombre }}</p>
+        <p><strong>Total sin descuento:</strong> ${{ precio_total }}</p>
+        <p><strong>Descuento:</strong> ${{ descuento }}</p>
+        <p><strong>Total a pagar:</strong> ${{ total_pagar }}</p>
+      </div>
+      {% elif resultado %}
+      <div class="resultado {{ tipo }}">{{ resultado }}</div>
+      {% endif %}
+      <a href="/" class="volver">← Volver al menú</a>
+    </div>
+  </body>
+</html>

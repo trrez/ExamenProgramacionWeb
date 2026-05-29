@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap");
+
+:root {
+  --rojo: #db0007;
+  --rojo-oscuro: #9b0005;
+  --rojo-suave: #fdeaea;
+  --rojo-borde: #f5b3b3;
+  --blanco: #f9f9f9;
+  --gris-linea: #e8e8e8;
+  --texto: #1a1a1a;
+  --texto-suave: #666666;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--blanco);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.8rem;
+  color: var(--rojo);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+  margin-bottom: 36px;
+  letter-spacing: 0.04em;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--gris-linea);
+  border-top: 3px solid var(--rojo);
+  border-radius: 4px;
+  padding: 44px;
+  width: 100%;
+  max-width: 460px;
+  animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+}
+
+input[type="number"],
+input[type="text"],
+input[type="password"] {
+  padding: 11px 14px;
+  border: 1px solid var(--gris-linea);
+  border-radius: 3px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--blanco);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  outline: none;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 3px rgba(219, 0, 7, 0.1);
+}
+
+input[type="number"]::placeholder,
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+  color: #c0c0c0;
+}
+
+input[type="submit"],
+.btn {
+  margin-top: 6px;
+  padding: 13px;
+  background: var(--rojo);
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+input[type="submit"]:hover,
+.btn:hover {
+  background: var(--rojo-oscuro);
+  transform: translateY(-1px);
+}
+
+input[type="submit"]:active,
+.btn:active {
+  transform: translateY(0);
+}
+
+.resultado {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 3px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  border-left: 3px solid var(--rojo);
+  background: var(--rojo-suave);
+  color: var(--rojo-oscuro);
+  animation: fadeUp 0.3s ease both;
+}
+
+.resultado.error {
+  border-left-color: #888;
+  background: #f5f5f5;
+  color: #444;
+}
+
+.resultado p {
+  margin-bottom: 6px;
+}
+.resultado p:last-child {
+  margin-bottom: 0;
+}
+
+.resultado.exito {
+  border-left-color: #2d6a4f;
+  background: #d8f3dc;
+  color: #2d6a4f;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid var(--gris-linea);
+  border-left: 3px solid var(--rojo);
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--texto);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.menu a:hover {
+  background: var(--rojo-suave);
+  transform: translateX(3px);
+}
+
+.menu a .num {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--rojo);
+  color: #ffffff;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+
+.volver:hover {
+  color: var(--rojo);
+}
